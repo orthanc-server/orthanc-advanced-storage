@@ -286,11 +286,13 @@ namespace OrthancPlugins
 				ReplaceOrthancID(folderName, "{01(OrthancStudyID)}", orthancStudyId, 0, 2);
 				ReplaceOrthancID(folderName, "{01(OrthancSeriesID)}", orthancSeriesId, 0, 2);
 				ReplaceOrthancID(folderName, "{01(OrthancInstanceID)}", orthancInstanceId, 0, 2);
+				ReplaceOrthancID(folderName, "{01(UUID)}", uuid, 0, 2);
 
 				ReplaceOrthancID(folderName, "{23(OrthancPatientID)}", orthancPatientId, 2, 2);
 				ReplaceOrthancID(folderName, "{23(OrthancStudyID)}", orthancStudyId, 2, 2);
 				ReplaceOrthancID(folderName, "{23(OrthancSeriesID)}", orthancSeriesId, 2, 2);
 				ReplaceOrthancID(folderName, "{23(OrthancInstanceID)}", orthancInstanceId, 2, 2);
+				ReplaceOrthancID(folderName, "{23(UUID)}", uuid, 2, 2);
 
 				if (folderName.find("{UUID}") != std::string::npos)
 				{

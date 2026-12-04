@@ -45,11 +45,11 @@ namespace OrthancPlugins
 		{
 			// when using a custom scheme, to avoid collisions, you must include, at least the attachment UUID
 			// or each of the DICOM IDs or the orthancInstanceID
-			if (!isOverwriteInstances)
+			if (isOverwriteInstances)
 			{
 				if (namingScheme_.find("{UUID}") == std::string::npos)
 				{
-					throw Orthanc::OrthancException(Orthanc::ErrorCode_BadFileFormat, "To avoid files from being overwritten, your naming scheme shall alway contain the {UUID} when the OverwriteInstances Orthanc configuration is set to true.");
+					throw Orthanc::OrthancException(Orthanc::ErrorCode_BadFileFormat, "To avoid files from being overwritten, your naming scheme shall always contain the {UUID} when the OverwriteInstances Orthanc configuration is set to true.");
 				}
 			}
 			else

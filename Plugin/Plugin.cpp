@@ -160,7 +160,10 @@ OrthancPluginErrorCode StorageCreate(OrthancPluginMemoryBuffer* customData,
       // in the past.
       throw Orthanc::OrthancException(Orthanc::ErrorCode_InternalError, "Advanced Storage - path already exists");
 
-      // TODO for the future: handle duplicates path (e.g: there's no uuid in the path and we are uploading the same file again)
+      // TODO-overwrite for the future: handle duplicates path (e.g: there's no uuid in the path and we are uploading the same file again)
+      // if this is a legit overwrite of the same file on the same path, we should keep track of this attachment uuid and path in
+      // a thread local storage (boost::thread_specific_ptr) and, later, in StorageRemove, check we are not trying to delete the file we
+      // have just deleted
     }
 
     std::string seriliazedCustomDataString;
@@ -324,6 +327,9 @@ OrthancPluginErrorCode StorageRemove(const char* uuid,
           return OrthancPluginErrorCode_Success;
         }
       }
+
+      // TODO-overwrite: if the file was overwritten on the same path, we should not delete it because it is actually the new file !!!
+      // we could keep track of this in a thread local storage (check StorageCreate)
 
       LOG(INFO) << "Deleting attachment \"" << uuid << "\" of type " << static_cast<int>(type) << " (path = " << pathForLogs << ")";
 

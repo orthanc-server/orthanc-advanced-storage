@@ -4,6 +4,8 @@ Pending changes
 Fixes:
 - [Fix #5](https://github.com/orthanc-server/orthanc-advanced-storage/issues/5): 
   NamingScheme `"{01(UUID)}/{23(UUID)}/{UUID}{.ext}"` is interpreted literally rather using first four characters of UUID to create subfolders.
+- When `OverwriteInstances` is set to `true`, reject any NamingScheme that does not contain the UUID since
+  we are currently not handling the overwrite correctly.
 
 
 0.3.2 (2026-08-25)

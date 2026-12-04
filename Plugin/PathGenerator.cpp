@@ -24,7 +24,6 @@
 #include <Toolbox.h>
 #include <DicomFormat/DicomInstanceHasher.h>
 
-
 #include "PathGenerator.h"
 #include "Helpers.h"
 
@@ -33,12 +32,12 @@ namespace OrthancPlugins
 	static std::string namingScheme_;
 	std::string PathGenerator::otherAttachmentsPrefix_;
 
-  void PathGenerator::SetOtherAttachmentsPrefix(const std::string& prefix)
-  {
-    otherAttachmentsPrefix_ = prefix;
-  }
+	void PathGenerator::SetOtherAttachmentsPrefix(const std::string &prefix)
+	{
+		otherAttachmentsPrefix_ = prefix;
+	}
 
-	void PathGenerator::SetNamingScheme(const std::string& namingScheme, bool isOverwriteInstances)
+	void PathGenerator::SetNamingScheme(const std::string &namingScheme, bool isOverwriteInstances)
 	{
 		namingScheme_ = namingScheme;
 
@@ -48,26 +47,23 @@ namespace OrthancPlugins
 			// or each of the DICOM IDs or the orthancInstanceID
 			if (!isOverwriteInstances)
 			{
-        if (namingScheme_.find("{UUID}") == std::string::npos)
-        {
-				  throw Orthanc::OrthancException(Orthanc::ErrorCode_BadFileFormat, "To avoid files from being overwritten, your naming scheme shall alway contain the {UUID} when the OverwriteInstances Orthanc configuration is set to true.");
-        }
-      }
-      else
-      {
-        if (namingScheme_.find("{UUID}") != std::string::npos || namingScheme_.find("{OrthancInstanceID}") != std::string::npos)
+				if (namingScheme_.find("{UUID}") == std::string::npos)
 				{
-          return;
+					throw Orthanc::OrthancException(Orthanc::ErrorCode_BadFileFormat, "To avoid files from being overwritten, your naming scheme shall alway contain the {UUID} when the OverwriteInstances Orthanc configuration is set to true.");
+				}
+			}
+			else
+			{
+				if (namingScheme_.find("{UUID}") != std::string::npos || namingScheme_.find("{OrthancInstanceID}") != std::string::npos)
+				{
+					return;
 				}
 
-				if ((namingScheme_.find("PatientID") == std::string::npos)
-          || (namingScheme_.find("StudyInstanceUID") == std::string::npos)
-          || (namingScheme_.find("SeriesInstanceUID") == std::string::npos)
-          || (namingScheme_.find("SOPInstanceUID") == std::string::npos))
+				if ((namingScheme_.find("PatientID") == std::string::npos) || (namingScheme_.find("StudyInstanceUID") == std::string::npos) || (namingScheme_.find("SeriesInstanceUID") == std::string::npos) || (namingScheme_.find("SOPInstanceUID") == std::string::npos))
 				{
 					throw Orthanc::OrthancException(Orthanc::ErrorCode_BadFileFormat, "To avoid files from being overwritten, your naming scheme shall alway contain either the {UUID} or 4 DICOM identifiers ({PatientID}, {StudyInstanceUID}, {SeriesInstanceUID}, {SOPInstanceUID}) or the Orthanc Instance ID ({OrthancInstanceID}).");
 				}
-      }
+			}
 		}
 	}
 
@@ -76,7 +72,7 @@ namespace OrthancPlugins
 		return namingScheme_ == "OrthancDefault";
 	}
 
-	std::string GetSplitDateDicomTagToPath(const Json::Value& tags, const char* tagName, const char* defaultValue = NULL)
+	std::string GetSplitDateDicomTagToPath(const Json::Value &tags, const char *tagName, const char *defaultValue = NULL)
 	{
 		if (tags.isMember(tagName) && tags[tagName].asString().size() == 8)
 		{
@@ -91,7 +87,7 @@ namespace OrthancPlugins
 		return "";
 	}
 
-	std::string GetStringDicomTagForPath(const Json::Value& tags, const std::string& tagName, const char* defaultValue = NULL)
+	std::string GetStringDicomTagForPath(const Json::Value &tags, const std::string &tagName, const char *defaultValue = NULL)
 	{
 		if (tags.isMember(tagName) && tags[tagName].isString() && tags[tagName].asString().size() > 0)
 		{
@@ -101,11 +97,11 @@ namespace OrthancPlugins
 		{
 			return defaultValue;
 		}
-		
+
 		return "";
 	}
 
-	std::string GetIntDicomTagForPath(const Json::Value& tags, const std::string& tagName, const char* defaultValue = NULL, size_t padding = 0)
+	std::string GetIntDicomTagForPath(const Json::Value &tags, const std::string &tagName, const char *defaultValue = NULL, size_t padding = 0)
 	{
 		if (tags.isMember(tagName))
 		{
@@ -129,15 +125,15 @@ namespace OrthancPlugins
 		{
 			return defaultValue;
 		}
-		
+
 		return "";
 	}
 
-	void ReplaceTagKeyword(std::string& folderName, const std::string& keyword, const Json::Value& tags, const char* defaultValue, const char* tagKey = NULL)
+	void ReplaceTagKeyword(std::string &folderName, const std::string &keyword, const Json::Value &tags, const char *defaultValue, const char *tagKey = NULL)
 	{
 		if (folderName.find(keyword) != std::string::npos)
 		{
-			std::string key = keyword.substr(1, keyword.size() -2);
+			std::string key = keyword.substr(1, keyword.size() - 2);
 			if (tagKey != NULL)
 			{
 				key = tagKey;
@@ -146,11 +142,11 @@ namespace OrthancPlugins
 		}
 	}
 
-	void ReplaceIntTagKeyword(std::string& folderName, const std::string& keyword, const Json::Value& tags, const char* defaultValue, size_t padding, const char* tagKey = NULL)
+	void ReplaceIntTagKeyword(std::string &folderName, const std::string &keyword, const Json::Value &tags, const char *defaultValue, size_t padding, const char *tagKey = NULL)
 	{
 		if (folderName.find(keyword) != std::string::npos)
 		{
-			std::string key = keyword.substr(1, keyword.size() -2);
+			std::string key = keyword.substr(1, keyword.size() - 2);
 			if (tagKey != NULL)
 			{
 				key = tagKey;
@@ -159,8 +155,7 @@ namespace OrthancPlugins
 		}
 	}
 
-
-	void ReplaceOrthancID(std::string& folderName, const std::string& keyword, const std::string& id, size_t from, size_t length)
+	void ReplaceOrthancID(std::string &folderName, const std::string &keyword, const std::string &id, size_t from, size_t length)
 	{
 		if (length == 0)
 		{
@@ -172,8 +167,7 @@ namespace OrthancPlugins
 		}
 	}
 
-
-	void AddIntDicomTagToPath(boost::filesystem::path& path, const Json::Value& tags, const char* tagName, size_t zeroPaddingWidth = 0, const char* defaultValue = NULL)
+	void AddIntDicomTagToPath(boost::filesystem::path &path, const Json::Value &tags, const char *tagName, size_t zeroPaddingWidth = 0, const char *defaultValue = NULL)
 	{
 		if (tags.isMember(tagName) && tags[tagName].isString() && tags[tagName].asString().size() > 0)
 		{
@@ -181,7 +175,7 @@ namespace OrthancPlugins
 			if (zeroPaddingWidth > 0 && tagValue.size() < zeroPaddingWidth)
 			{
 				std::string padding(zeroPaddingWidth - tagValue.size(), '0');
-				path /= padding + tagValue; 
+				path /= padding + tagValue;
 			}
 			else
 			{
@@ -200,36 +194,35 @@ namespace OrthancPlugins
 
 		switch (type)
 		{
-			case OrthancPluginContentType_Dicom:
-				extension = ".dcm";
-				break;
-			case OrthancPluginContentType_DicomUntilPixelData:
-				extension = ".dcm.head";
-				break;
-			default:
-				extension = ".unk";
+		case OrthancPluginContentType_Dicom:
+			extension = ".dcm";
+			break;
+		case OrthancPluginContentType_DicomUntilPixelData:
+			extension = ".dcm.head";
+			break;
+		default:
+			extension = ".unk";
 		}
 		if (isCompressed)
 		{
 			extension = extension + ".cmp"; // compression is zlib + size -> we can not use the .zip extension
 		}
-		
+
 		return extension;
 	}
 
-
-	boost::filesystem::path PathGenerator::GetRelativePathFromTags(const Json::Value& tags, const char* uuid, OrthancPluginContentType type, bool isCompressed)
+	boost::filesystem::path PathGenerator::GetRelativePathFromTags(const Json::Value &tags, const char *uuid, OrthancPluginContentType type, bool isCompressed)
 	{
 		boost::filesystem::path path;
 
 		if (!tags.isNull())
-		{ 
-      // If, at some point, we enable saving other attachments using tags, we must re-think the duplicate files avoidance scheme:
-      // E.g: using the 4 DICOM IDs or the OrthancInstanceID in the path is not sufficient anymore to avoid duplicates.
-      if (type != OrthancPluginContentType_Dicom)
-      {
-    		return GetLegacyRelativePath(uuid);
-      }
+		{
+			// If, at some point, we enable saving other attachments using tags, we must re-think the duplicate files avoidance scheme:
+			// E.g: using the 4 DICOM IDs or the OrthancInstanceID in the path is not sufficient anymore to avoid duplicates.
+			if (type != OrthancPluginContentType_Dicom)
+			{
+				return GetLegacyRelativePath(uuid);
+			}
 
 			std::vector<std::string> folderNames;
 			Orthanc::Toolbox::SplitString(folderNames, namingScheme_, '/');
@@ -237,7 +230,7 @@ namespace OrthancPlugins
 			for (std::vector<std::string>::const_iterator it = folderNames.begin(); it != folderNames.end(); ++it)
 			{
 				std::string folderName = *it;
-				
+
 				if (folderName.find("{split(StudyDate)}") != std::string::npos)
 				{
 					boost::replace_all(folderName, "{split(StudyDate)}", GetSplitDateDicomTagToPath(tags, "StudyDate", "NO_STUDY_DATE"));
@@ -309,16 +302,15 @@ namespace OrthancPlugins
 
 			return path;
 		}
-    else if (type != OrthancPluginContentType_Dicom && !otherAttachmentsPrefix_.empty())
-    {
-      return boost::filesystem::path(otherAttachmentsPrefix_) / GetLegacyRelativePath(uuid);
-    }
+		else if (type != OrthancPluginContentType_Dicom && !otherAttachmentsPrefix_.empty())
+		{
+			return boost::filesystem::path(otherAttachmentsPrefix_) / GetLegacyRelativePath(uuid);
+		}
 
 		return GetLegacyRelativePath(uuid);
 	}
 
-
-	boost::filesystem::path PathGenerator::GetLegacyRelativePath(const std::string& uuid)
+	boost::filesystem::path PathGenerator::GetLegacyRelativePath(const std::string &uuid)
 	{
 		if (!Orthanc::Toolbox::IsUuid(uuid))
 		{
@@ -331,9 +323,9 @@ namespace OrthancPlugins
 		path /= std::string(&uuid[2], &uuid[4]);
 		path /= uuid;
 
-	#if BOOST_HAS_FILESYSTEM_V3 == 1
+#if BOOST_HAS_FILESYSTEM_V3 == 1
 		path.make_preferred();
-	#endif
+#endif
 
 		return path;
 	}
